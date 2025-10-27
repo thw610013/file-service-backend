@@ -1,0 +1,16 @@
+server:
+  port: 8999
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB   # 最大图片大小
+      max-request-size: 50MB # 限制 整个 HTTP 请求 的大小。
+  web:
+    resources:
+      static-locations: classpath:/static/
+file:
+  upload:
+    dir: ${user.home}/uploads/     # 使用用户目录下的 uploads，绝对路径，避免相对路径被 Tomcat 工作目录影响
+  access:
+    url: ${ACCESS_URL:http://localhost:8999/files/} # 访问文件时的 URL 前缀
+
